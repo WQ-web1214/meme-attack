@@ -22,7 +22,11 @@ const uploadDir = path.resolve(process.env.UPLOAD_DIR || "uploads");
 fs.mkdirSync(uploadDir, { recursive: true });
 
 app.use(express.json({ limit: "1mb" }));
-app.use(express.static(path.join(__dirname, "public")));
+app.get("/remote.html", (_req, res) => res.sendFile(path.join(__dirname, "remote.html")));
+app.get("/receiver.html", (_req, res) => res.sendFile(path.join(__dirname, "receiver.html")));
+app.get("/remote.js", (_req, res) => res.sendFile(path.join(__dirname, "remote.js")));
+app.get("/receiver.js", (_req, res) => res.sendFile(path.join(__dirname, "receiver.js")));
+app.get("/style.css", (_req, res) => res.sendFile(path.join(__dirname, "style.css")));
 app.use("/uploads", express.static(uploadDir, { fallthrough: false, maxAge: "1h" }));
 
 const storage = multer.diskStorage({
@@ -120,6 +124,6 @@ app.post("/api/upload", upload.fields([{ name: "image", maxCount: 1 }, { name: "
   }
   res.json(result);
 });
-app.get("/", (_req, res) => res.sendFile(path.join(__dirname, "public", "remote.html")));
+app.get("/", (_req, res) => res.sendFile(path.join(__dirname, "remote.html")));
 
 server.listen(PORT, () => console.log(`Meme Attack v3 server listening on http://localhost:${PORT}`));
