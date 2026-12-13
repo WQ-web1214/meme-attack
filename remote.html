@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meme Attack v3｜手機遙控器</title><link rel="stylesheet" href="/style.css"></head>
+<body><main class="panel">
+  <h1>🎯 Meme Attack <small>v3.0 Classroom 課堂遙控器</small></h1>
+  <p class="muted">連線至伺服器後，連線後會顯示目前唯一在線的課堂接收電腦。</p>
+  <label>伺服器網址<input id="server" placeholder="https://your-server.example.com"></label>
+  <label>管理金鑰<input id="key" type="password" autocomplete="off" placeholder="ADMIN_KEY"></label>
+  <button id="connect">連線</button><span id="status" class="status">尚未連線</span>
+  <hr>
+  <label>目標裝置<select id="target"><option value="all">目前在線的課堂接收電腦</option></select></label>
+  <label>按鈕名稱 / 顯示文字<input id="title" maxlength="80" value="SURPRISE!"></label>
+  <div class="grid">
+    <label>顯示效果<select id="effect"><option value="pop">彈出</option><option value="shake">震動</option><option value="glitch">故障風</option></select></label>
+    <label>顯示時間<select id="duration"><option value="4000">4 秒</option><option value="7000" selected>7 秒</option><option value="12000">12 秒</option><option value="30000">30 秒</option></select></label>
+  </div>
+  <label>圖片 / GIF<input id="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+  <label>音效<input id="audio" type="file" accept="audio/mpeg,audio/wav,audio/ogg,audio/mp4"></label>
+  <button class="attack" id="attack">💥 發動 Meme Attack！</button>
+  <p id="message" class="message"></p>
+  <hr><p class="muted small">注意：只對已同意接收惡作劇的裝置使用。瀏覽器/系統可能要求接收端先允許音效播放。</p>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="/remote.js"></script></body></html>

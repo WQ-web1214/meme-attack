@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meme Attack Classroom 課堂接收端</title><link rel="stylesheet" href="/style.css"></head>
+<body class="receiver-page">
+<section id="setup" class="panel setup">
+<h1>🖥️ Meme Attack Classroom 課堂接收端</h1><p class="muted">填入伺服器與接收端設定，按下連線後可縮到背景執行。</p>
+<label>伺服器網址<input id="server" value="http://localhost:3000"></label>
+<label>裝置名稱<input id="name" value="課堂接收電腦"></label>
+<label>裝置群組<input id="room" value="classroom"></label>
+<label>接收金鑰<input id="key" type="password" autocomplete="off"></label>
+<button id="connect">連線並待命</button>
+<button id="enablePlayback" type="button">啟用全螢幕與音效</button>
+<p id="status" class="status">尚未連線</p>
+<p class="muted small">接收器必須保持此網頁開啟。緊急停止：在此頁面按 ESC。全螢幕與音效需先由使用者點擊啟用。</p>
+</section>
+<div id="overlay" class="overlay hidden"><div id="attackBox" class="attack-box">
+<div id="attackTitle" class="attack-title">MEME ATTACK!</div>
+<img id="attackImage" alt="Meme" hidden><audio id="attackAudio"></audio>
+<div class="hint">按 ESC 立即停止</div></div></div>
+<script src="/socket.io/socket.io.js"></script><script src="/receiver.js"></script></body></html>
